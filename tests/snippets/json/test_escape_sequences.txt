@@ -19,6 +19,10 @@
 "\u1z"
 "\u12z"
 "\u123z"
+{"a": "\u12", "b": 1}
+{"a": "\u", "b": 1}
+{"a": "\u12\"still", "b": 1}
+{"a": "\u12\\", "b": 1}
 
 ---tokens---
 '"\\""'       Literal.String.Double
@@ -76,4 +80,60 @@
 '\n'          Text.Whitespace
 
 '"\\u123z"'   Literal.String.Double
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'"a"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'"\\u12"'     Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"b"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'"a"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'"\\u"'       Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"b"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'"a"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'"\\u12\\"still"' Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"b"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'"a"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'"\\u12\\\\"' Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"b"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
 '\n'          Text.Whitespace

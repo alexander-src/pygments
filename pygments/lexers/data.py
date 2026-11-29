@@ -511,11 +511,13 @@ class JsonLexer(Lexer):
                         in_unicode_escape -= 1
                         if not in_unicode_escape:
                             in_escape = False
+                        continue
                     else:
                         in_unicode_escape = 0
                         in_escape = False
+                        # Fall through so the non-hex character can be evaluated.
 
-                elif in_escape:
+                if in_escape:
                     if character == 'u':
                         in_unicode_escape = 4
                     else:
