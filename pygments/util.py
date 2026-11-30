@@ -44,7 +44,7 @@ def get_choice_opt(options, optname, allowed, default=None, normcase=False):
     `allowed`, raise an error, otherwise return it.
     """
     string = options.get(optname, default)
-    if normcase:
+    if normcase and isinstance(string, str):
         string = string.lower()
     if string not in allowed:
         raise OptionError('Value for option {} must be one of {}'.format(optname, ', '.join(map(str, allowed))))

@@ -37,6 +37,14 @@ def test_getoptions():
     assert util.get_choice_opt({}, 'a', ['foo', 'bar'], 'Bar', True) == 'bar'
     assert raises(util.OptionError, util.get_choice_opt, {}, 'a',
                   ['foo', 'bar'], 'baz')
+    assert raises(util.OptionError, util.get_choice_opt, {}, 'a',
+                  ['foo', 'bar'], None, True)
+    assert raises(util.OptionError, util.get_choice_opt, {'a': 123}, 'a',
+                  ['foo', 'bar'], normcase=True)
+    assert raises(util.OptionError, util.get_choice_opt, {'a': []}, 'a',
+                  ['foo', 'bar'], normcase=True)
+    assert util.get_choice_opt({'a': None}, 'a', ['foo', None],
+                               normcase=True) is None
 
 
 def test_docstring_headline():
